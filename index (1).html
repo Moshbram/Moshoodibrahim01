@@ -1,0 +1,203 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moshbram — Web Developer Portfolio</title>
+  <meta name="description" content="Moshbram — Professional Web Developer. Modern, responsive portfolio highlighting skills, projects and contact info." />
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #96a0b6;
+      --accent: #6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:var(--sans);
+      background: linear-gradient(180deg,#07101a 0%, #0b1630 60%);
+      color:#dbe7f5;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding:32px;
+    }
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#0ea5a4,#7c3aed);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:#07101a;box-shadow:0 6px 18px rgba(124,58,237,0.18), inset 0 -6px 18px rgba(255,255,255,0.03)}
+    .title{font-size:18px;font-weight:700}
+    .subtitle{font-size:13px;color:var(--muted)}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+    nav a.cta{background:linear-gradient(90deg,#6ee7b7,#60a5fa);color:#07202a;padding:8px 14px;border-radius:10px;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start;margin-bottom:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--radius);padding:28px;box-shadow:0 8px 30px rgba(2,6,23,0.5)}
+    .intro h1{font-size:28px;margin-bottom:10px}
+    .intro p{color:var(--muted);margin-bottom:16px}
+    .cta-row{display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,#6ee7b7 0%, #60a5fa 100%);color:#062026;border:none}
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px 16px;border-radius:10px;text-align:center;min-width:110px}
+    .stat h3{font-size:18px}
+    .stat p{color:var(--muted);font-size:13px}
+    .terminal{font-family:var(--mono);font-size:13px;background:#02101a;border-radius:12px;padding:14px;color:#89d3c6;line-height:1.6;overflow:auto}
+    .prompt{color:#8bd5ff}
+    .cmd{color:#e2f2c8}
+    section{margin-bottom:26px}
+    h2{font-size:20px;margin-bottom:12px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px}
+    .card p{color:var(--muted);font-size:13px}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .project{display:flex;gap:12px;align-items:center}
+    .thumb{width:96px;height:64px;border-radius:8px;background:linear-gradient(135deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+    .proj-info h3{margin-bottom:6px}
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    textarea{grid-column:1/-1;min-height:120px}
+    .small{font-size:13px;color:var(--muted)}
+    .whatsapp-link{position:fixed;bottom:20px;right:20px;background:#25d366;color:white;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,0.3);text-decoration:none}
+    footer{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding-top:18px;border-top:1px dashed rgba(255,255,255,0.03)}
+    @media (max-width:880px){.hero{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+    @media (max-width:520px){.grid-3{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start;gap:12px}}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>MB</div>
+        <div>
+          <div class="title">Moshbram</div>
+          <div class="subtitle">Professional Web Developer — React • Node • UI</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="cta">Hire me</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-card intro">
+          <h1>Designing fast, human web experiences.</h1>
+          <p>I’m Moshbram — I build production websites and tools that are accessible, fast, and delightful. I focus on React, modern CSS, and pragmatic backend APIs.</p>
+          <div class="cta-row">
+            <button class="btn primary">See my work</button>
+            <button class="btn">Download CV</button>
+          </div>
+          <div class="stats" role="list" aria-label="Developer stats">
+            <div class="stat" role="listitem">
+              <h3>5+</h3>
+              <p>Projects shipped</p>
+            </div>
+            <div class="stat" role="listitem">
+              <h3>3</h3>
+              <p>Years experience</p>
+            </div>
+            <div class="stat" role="listitem">
+              <h3>12</h3>
+              <p>Happy clients</p>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div style="margin-bottom:12px"><strong>Quick terminal</strong></div>
+          <pre class="terminal" aria-hidden>
+<span class="prompt">mosh@work:~$</span> <span class="cmd">git clone https://github.com/moshbram/portfolio</span>
+<span class="prompt">mosh@work:~$</span> <span class="cmd">npm install</span>
+<span class="prompt">mosh@work:~$</span> <span class="cmd">npm run build && npm run preview</span>
+          </pre>
+          <div style="margin-top:14px;color:var(--muted);font-size:13px">Available for freelance & remote roles — open to new projects.</div>
+        </aside>
+      </section>
+      <section id="about">
+        <h2>About me</h2>
+        <div class="hero-card">
+          <p>I’m a full-stack web developer who enjoys turning complex problems into simple, beautiful user interfaces. I care about performance, accessibility, and clean code. When I’m not building, I’m learning new tools and contributing to open-source projects.</p>
+        </div>
+      </section>
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Front-end</h3>
+            <p>React, Next.js, Typescript, HTML5, CSS3, Responsive Design</p>
+          </div>
+          <div class="card">
+            <h3>Back-end</h3>
+            <p>Node.js, Express, REST APIs, PostgreSQL, Firebase</p>
+          </div>
+          <div class="card">
+            <h3>Tools</h3>
+            <p>Git, Vite, Webpack, Testing (Jest), CI/CD</p>
+          </div>
+        </div>
+      </section>
+      <section id="projects">
+        <h2>Selected Projects</h2>
+        <div class="projects">
+          <article class="project card">
+            <div class="thumb">MB Shop</div>
+            <div class="proj-info">
+              <h3>MB E‑commerce</h3>
+              <p class="small">React, Node, Stripe — Lightweight store with SSR and fast cart experience.</p>
+            </div>
+          </article>
+          <article class="project card">
+            <div class="thumb">MB Blog</div>
+            <div class="proj-info">
+              <h3>Content Hub</h3>
+              <p class="small">Next.js, Markdown CMS — Fast, SEO‑friendly blog platform used by creators.</p>
+            </div>
+          </article>
+          <article class="project card">
+            <div class="thumb">MB Tool</div>
+            <div class="proj-info">
+              <h3>Design Tokens UI</h3>
+              <p class="small">Component library & design system with theming and accessibility features.</p>
+            </div>
+          </article>
+          <article class="project card">
+            <div class="thumb">MB API</div>
+            <div class="proj-info">
+              <h3>API Gateway</h3>
+              <p class="small">Scalable API layer with authentication, rate limits and monitoring.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="hero-card">
+          <form class="contact-form" action="mailto:moshoodibrahim2323@gmail.com" method="post" enctype="text/plain" aria-label="Contact form">
+            <input type="text" name="name" placeholder="Your name" required aria-label="Your name" />
+            <input type="email" name="email" placeholder="Email" required aria-label="Your email" />
+            <input type="text" name="subject" placeholder="Subject" aria-label="Subject" />
+            <input type="text" name="budget" placeholder="Budget (optional)" aria-label="Budget" />
+            <textarea name="message" placeholder="Tell me about your project" aria-label="Project details"></textarea>
+            <div>
+              <button class="btn primary" type="submit">Send message</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>© <strong>Moshbram</strong> — Built with care.</div>
+      <div class="small">Based in Lagos • Available for remote work</div>
+    </footer>
+  </div>
+  <a class="whatsapp-link" href="https://wa.me/2348143238021" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</body>
+</html>
